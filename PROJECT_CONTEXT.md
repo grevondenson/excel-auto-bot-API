@@ -4,8 +4,8 @@ Read this file at session start. Append a new entry at session end.
 
 ## Current Status
 - **Phase:** Sprint 1 - Prove the data path (Dec 14-24, 2026)
-- **Active Branch:** `feat/connector-frankfurter`
-- **Next Task:** Sprint 1, Task 5 — Chart spike: XlsxWriter vs ExcelJS, decision note in `docs/` (requires Gate 0 approval).
+- **Active Branch:** `feat/renderer-chart-spike`
+- **Next Task:** Sprint 1, Task 6 — Workbook #1 (Kenya, Nigeria, Ghana macro snapshot) built from code (requires Gate 0 approval).
 
 ---
 
@@ -79,3 +79,14 @@ Read this file at session start. Append a new entry at session end.
   - CBK had 9 missed publishes (`end_date: 2026-12-04`) at time of probe; `to=latest` with no `from` returns `[]` on Frankfurter v2 when stale, so callers should pass an explicit `from` date.
 - **Next task:**
   - Draft Gate 0 plan for **Task 5: Chart spike (XlsxWriter vs ExcelJS) and decision note in `docs/`**.
+
+### 2026-12-18 — Sprint 1, Task 5: Chart Spike (XlsxWriter vs ExcelJS)
+- **Completed:**
+  - Evaluated ExcelJS vs XlsxWriter against official documentation for native charts, Excel Tables, defined names, hidden sheets, and cached formula values.
+  - Recorded decision in `docs/chart-spike-xlsxwriter-vs-exceljs.md`: **XlsxWriter (Python)** selected because ExcelJS lacks native chart support.
+- **Checks run:**
+  - Documentation-only spike; no code changes to existing TypeScript packages.
+- **Unverified / Open risks:**
+  - Gate 4 (`unverified-in-excel`): Visual fidelity and repair-free opening in real Excel (desktop + web) will be verified when Task 6 generates Workbook #1.
+- **Next task:**
+  - Draft Gate 0 plan for **Task 6: Workbook #1 (Kenya, Nigeria, Ghana macro snapshot) built from code**.
