@@ -1,0 +1,11 @@
+{
+  "name": "@autosheet/excel-addin",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "debug": "office-addin-debugging start manifest.xml web --app excel --dev-server \"node serve.mjs\" --no-debug --no-live-reload",
+    "debug:desktop": "office-addin-debugging start manifest.xml desktop --app excel --dev-server \"node serve.mjs\" --no-debug --no-live-reload",
+    "stop": "office-addin-debugging stop manifest.xml"
+  }
+}

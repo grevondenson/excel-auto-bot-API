@@ -4,8 +4,8 @@ Read this file at session start. Append a new entry at session end.
 
 ## Current Status
 - **Phase:** Sprint 1 - Prove the data path (Dec 14-24, 2026)
-- **Active Branch:** `feat/renderer-chart-spike`
-- **Next Task:** Sprint 1, Task 6 — Workbook #1 (Kenya, Nigeria, Ghana macro snapshot) built from code (requires Gate 0 approval).
+- **Active Branch:** `feat/renderer-workbook-1`
+- **Next Task:** Human Gate 4 verification of the Office.js hello-world add-in in Excel on the web and desktop; then choose the next stretch task.
 
 ---
 
@@ -90,3 +90,44 @@ Read this file at session start. Append a new entry at session end.
   - Gate 4 (`unverified-in-excel`): Visual fidelity and repair-free opening in real Excel (desktop + web) will be verified when Task 6 generates Workbook #1.
 - **Next task:**
   - Draft Gate 0 plan for **Task 6: Workbook #1 (Kenya, Nigeria, Ghana macro snapshot) built from code**.
+
+### 2026-12-18 — Sprint 1, Task 6: Workbook #1 (Kenya, Nigeria, Ghana Macro Snapshot)
+- **Completed:**
+  - Installed `XlsxWriter` (3.3.6) in Python and `@types/node` (devDependency) after Gate 0 approval.
+  - Implemented `@autosheet/renderer` (`packages/renderer/src/layout.ts`, `render.ts`, `index.ts`) and `packages/renderer/python/render_xlsx.py`.
+  - Built Workbook #1 from validated `TaskSpec` + recorded World Bank (`NY.GDP.MKTP.KD.ZG`) & Frankfurter (`CBK:USD/KES`, `CBN:USD/NGN`, `BOG:USD/GHS`) fixtures in `packages/renderer/test/workbook1.golden.test.ts`.
+  - Verified `.xlsx` OOXML structure: 6 sheets (`Summary`, `Data_Macro`, `Methods`, `Sources`, `Change Log`, hidden `autosheet`), `AS_Data_Macro` Excel Table, native `AVERAGEIFS` formulas with cached values, and native line chart (`xl/charts/chart1.xml`).
+- **Checks run:**
+  - `npm run lint` — passed (0 errors)
+  - `npm run typecheck` — passed (0 errors)
+  - `npm test` — passed: 4 files, 18 tests
+  - `npm run test:contract` — passed: 2 files, 5 tests
+  - `npm run test:golden` — passed: 1 file, 1 test
+- **Unverified / Open risks:**
+  - Gate 2 (`needs-human-review`): Touches `packages/renderer` (layout & formulas).
+  - Gate 3: 12 sample values extracted from recorded fixtures for human comparison against source portals.
+  - Gate 4 (`unverified-in-excel`): Generated `.xlsx` has not yet been opened in real Excel on desktop and web by a human.
+- **Next task:**
+  - Sprint 1 stretch tasks (Office.js custom-function hello world with support detection, or Ghana StatsBank PxWeb probe) upon Gate 0 approval.
+
+### 2026-12-18 — Sprint 1 Stretch: Office.js Custom-Function Hello World
+- **Completed:**
+  - Added `apps/excel-addin/` with an add-in manifest, `=AUTOSHEET.HELLO()` custom function, support-status task pane, local HTTPS static server, and setup/compatibility README.
+  - Support detection checks `CustomFunctionsRuntime` 1.1 using Microsoft's documented `Office.context.requirements.isSetSupported` API.
+  - Added focused unit tests for supported and unsupported hosts; generated local 16/32/80 px manifest icons.
+  - Added `office-addin-debugging@7.0.1` as an approved development dependency.
+  - Added a dedicated desktop debug script and README instructions after the first sideload attempt omitted the local dev-server command.
+- **Checks run:**
+  - `npm run lint` — passed
+  - `npm run typecheck` — passed
+  - `npm test` — passed: 5 files, 20 tests
+  - `npm run test:contract` — passed: 2 files, 5 tests
+  - `npm run test:golden` — passed: 1 file, 1 test (one earlier run timed out during concurrent checks; isolated rerun passed)
+  - `npx office-addin-manifest validate apps/excel-addin/manifest.xml` — passed
+  - `node --check` on the add-in JavaScript files — passed
+- **Unverified / Open risks:**
+  - Gate 4 (`unverified-in-excel`): Human confirmed `=AUTOSHEET.HELLO()` returned the greeting in Excel desktop on Windows. The support-status pane and Excel on the web still need verification.
+  - Local sideload/debug has not been verified on Excel for the web.
+  - `npm audit` reports 5 transitive development-dependency vulnerabilities (3 high, 2 moderate) in the newly installed Office debugging tool dependency tree; review before using this toolchain in a release workflow.
+- **Next task:**
+  - Human Gate 4 verification, then choose the next Sprint 1 stretch task (Ghana StatsBank PxWeb probe is still pending).

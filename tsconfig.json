@@ -4,6 +4,7 @@
     { "path": "packages/model" },
     { "path": "packages/spec" },
     { "path": "packages/connectors/worldbank" },
-    { "path": "packages/connectors/frankfurter" }
+    { "path": "packages/connectors/frankfurter" },
+    { "path": "packages/renderer" }
   ]
 }

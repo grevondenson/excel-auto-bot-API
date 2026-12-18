@@ -1,0 +1,13 @@
+{
+  "functions": [
+    {
+      "description": "Returns a greeting from AutoSheet.",
+      "id": "HELLO",
+      "name": "HELLO",
+      "parameters": [],
+      "result": {
+        "type": "string"
+      }
+    }
+  ]
+}
