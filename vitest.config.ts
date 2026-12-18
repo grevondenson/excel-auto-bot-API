@@ -6,7 +6,11 @@ export default defineConfig({
       {
         test: {
           name: "unit",
-          include: ["packages/*/test/**/*.test.ts", "apps/*/test/**/*.test.ts"],
+          include: [
+            "packages/*/test/**/*.test.ts",
+            "packages/connectors/*/test/**/*.test.ts",
+            "apps/*/test/**/*.test.ts"
+          ],
           exclude: ["**/*.contract.test.ts", "**/*.golden.test.ts"]
         }
       },
