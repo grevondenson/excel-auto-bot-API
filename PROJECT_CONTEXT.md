@@ -4,8 +4,8 @@ Read this file at session start. Append a new entry at session end.
 
 ## Current Status
 - **Phase:** Sprint 1 - Prove the data path (Dec 14-24, 2026)
-- **Active Branch:** `feat/connector-worldbank`
-- **Next Task:** Sprint 1, Task 4 — Frankfurter v2 FX connector (`CBK`, `CBN`, `BOG`) with pair coverage and gap report (requires Gate 0 approval).
+- **Active Branch:** `feat/connector-frankfurter`
+- **Next Task:** Sprint 1, Task 5 — Chart spike: XlsxWriter vs ExcelJS, decision note in `docs/` (requires Gate 0 approval).
 
 ---
 
@@ -60,3 +60,22 @@ Read this file at session start. Append a new entry at session end.
   - `record-fixture -- worldbank` timed out at 45s on the third fixture (`FP.CPI.TOTL.ZG`); the two recorded fixtures cover `describe` and `fetch` contract tests.
 - **Next task:**
   - Draft Gate 0 plan for **Task 4: Frankfurter v2 FX connector (`CBK`, `CBN`, `BOG`) with pair coverage and gap report**.
+
+### 2026-12-18 — Sprint 1, Task 4: Frankfurter v2 FX Connector
+- **Completed:**
+  - Probed live Frankfurter v2 API (`api.frankfurter.dev/v2/providers` and `/v2/providers/{cbk,cbn,bog}/rates`).
+  - Wrote pair coverage & gap report in `docs/frankfurter-fx-spike.md` (documenting CBK's 9 missed publishes / `end_date: 2026-12-04`, `terms_url: null` -> `unstated`, and `rate_type: "indicative"`).
+  - Implemented `@autosheet/connector-frankfurter` (`packages/connectors/frankfurter/src/`): `manifest.ts`, `schema.ts`, `connector.ts`, `README.md`. Blended rates are rejected; explicit provider (`CBK`, `CBN`, `BOG`) is required (R8).
+  - Recorded real API fixtures via `npm run record-fixture -- frankfurter` (`cbk-usd-kes-2026-12.json`, `cbn-usd-ngn-2026-12.json`, `bog-usd-ghs-2026-12.json`).
+  - Added unit tests (`frankfurter.test.ts`: 5 tests) and contract tests (`frankfurter.contract.test.ts`: 3 tests).
+- **Checks run:**
+  - `npm run lint` — passed (0 errors)
+  - `npm run typecheck` — passed (0 errors)
+  - `npm test` — passed: 4 files, 18 tests
+  - `npm run test:contract` — passed: 2 files, 5 tests
+  - `npm run test:golden` — exited 0 (no golden test files yet)
+- **Unverified / Open risks:**
+  - Gate 2: Touches connector manifest license/provider fields and SSRF allowlist (`needs-human-review`).
+  - CBK had 9 missed publishes (`end_date: 2026-12-04`) at time of probe; `to=latest` with no `from` returns `[]` on Frankfurter v2 when stale, so callers should pass an explicit `from` date.
+- **Next task:**
+  - Draft Gate 0 plan for **Task 5: Chart spike (XlsxWriter vs ExcelJS) and decision note in `docs/`**.

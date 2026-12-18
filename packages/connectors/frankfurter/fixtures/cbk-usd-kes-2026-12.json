@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-12-01",
+    "base": "USD",
+    "quote": "KES",
+    "rate": 130.09
+  },
+  {
+    "date": "2026-12-02",
+    "base": "USD",
+    "quote": "KES",
+    "rate": 130.11
+  },
+  {
+    "date": "2026-12-03",
+    "base": "USD",
+    "quote": "KES",
+    "rate": 130.16
+  },
+  {
+    "date": "2026-12-04",
+    "base": "USD",
+    "quote": "KES",
+    "rate": 130.2
+  }
+]

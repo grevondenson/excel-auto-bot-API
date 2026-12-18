@@ -22,6 +22,20 @@ const TARGETS: Record<string, FixtureTarget[]> = {
       url: "https://api.worldbank.org/v2/country/KEN;NGA;GHA/indicator/FP.CPI.TOTL.ZG?format=json&date=2015:2024&per_page=1000&page=1",
       outPath: "packages/connectors/worldbank/fixtures/data-inflation-ken-nga-gha.json"
     }
+  ],
+  frankfurter: [
+    {
+      url: "https://api.frankfurter.dev/v2/providers/cbk/rates?base=USD&quotes=KES&from=2026-12-01&to=2026-12-17",
+      outPath: "packages/connectors/frankfurter/fixtures/cbk-usd-kes-2026-12.json"
+    },
+    {
+      url: "https://api.frankfurter.dev/v2/providers/cbn/rates?base=USD&quotes=NGN&from=2026-12-01&to=2026-12-17",
+      outPath: "packages/connectors/frankfurter/fixtures/cbn-usd-ngn-2026-12.json"
+    },
+    {
+      url: "https://api.frankfurter.dev/v2/providers/bog/rates?base=USD&quotes=GHS&from=2026-12-01&to=2026-12-17",
+      outPath: "packages/connectors/frankfurter/fixtures/bog-usd-ghs-2026-12.json"
+    }
   ]
 };
 
